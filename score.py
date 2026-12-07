@@ -334,7 +334,7 @@ def main():
 
     # ---- 評価台帳 evaluations.csv へ今回の評価を追記（モデル別評価の仕組み） ----
     EVAL_HEADER = ['会社名', '評価モデル', '推論レベル', '評価日時', '規模', '売上規模', '財務基盤',
-                   '歴史', 'グループ力', '成長性・発信力', '総合スコア', 'ランク', '備考']
+                   '歴史', 'グループ力', '成長性・発信力', '総合スコア', 'ランク', '根拠', '備考']
     eval_exists = os.path.exists(EVALUATIONS)
     with open(EVALUATIONS, 'a', encoding='utf-8-sig', newline='') as f:
         w = csv.writer(f)
@@ -343,7 +343,7 @@ def main():
         for o in out:
             w.writerow([o['name'], args.model, args.reasoning_level, today]
                        + [str(x) for x in o['scores']]
-                       + [str(o['avg']), o['rate'], 'score.pyによるルールベース算定'])
+                       + [str(o['avg']), o['rate'], REASON[o['rate']], 'score.pyによるルールベース算定'])
     print('evaluations.csvへ追記:', len(out), '件（モデル:', args.model, '/ 推論レベル:', args.reasoning_level, ')')
 
     with open('/tmp/scores.json', 'w', encoding='utf-8') as f:
